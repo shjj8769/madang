@@ -1,0 +1,10 @@
+<!-- 처음 만나는 데이터베이스 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#dcecf0"/>
+<circle cx="200" cy="150" r="125" fill="#c5dfe6"/>
+<path d="M200 150H80V95M200 150h120V95M200 170H85v60M200 170h115v60" fill="none" stroke="#4d8796" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/>
+<path d="M138 176v36a62 19 0 0 0 124 0v-36z" fill="#1f6b7d"/><ellipse cx="200" cy="176" rx="62" ry="19" fill="#4fa3b5"/><circle cx="154" cy="205" r="4" fill="#ffe08a"/><path d="M138 134v36a62 19 0 0 0 124 0v-36z" fill="#1f6b7d"/><ellipse cx="200" cy="134" rx="62" ry="19" fill="#4fa3b5"/><circle cx="154" cy="163" r="4" fill="#ffe08a"/><path d="M138 92v36a62 19 0 0 0 124 0v-36z" fill="#1f6b7d"/><ellipse cx="200" cy="92" rx="62" ry="19" fill="#4fa3b5"/><circle cx="154" cy="121" r="4" fill="#ffe08a"/>
+<g fill="#fff" stroke="#1f6b7d" stroke-width="3"><rect x="40" y="55" width="76" height="52" rx="5"/><rect x="284" y="55" width="76" height="52" rx="5"/><rect x="45" y="205" width="76" height="52" rx="5"/><rect x="279" y="205" width="76" height="52" rx="5"/></g>
+<path d="M42 57h72v14H42zM47 207h72v14H47z" fill="#e58b4a"/><path d="M286 57h72v14h-72zM281 207h72v14h-72z" fill="#5d9c6b"/>
+<path d="M42 89h72M78 71v34M286 89h72M322 71v34M47 239h72M83 221v34M281 239h72M317 221v34" stroke="#9dbcc4" stroke-width="2"/>
+</svg>

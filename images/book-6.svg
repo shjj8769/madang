@@ -1,0 +1,13 @@
+<!-- 달을 굽는 빵집 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#3a2d55"/>
+<circle cx="40" cy="50" r="2" fill="#fff3c4"/><circle cx="90" cy="28" r="2" fill="#fff3c4"/><circle cx="150" cy="60" r="1.5" fill="#fff3c4"/><circle cx="255" cy="34" r="2" fill="#fff3c4"/><circle cx="300" cy="70" r="1.5" fill="#fff3c4"/><circle cx="365" cy="40" r="2" fill="#fff3c4"/><circle cx="28" cy="130" r="1.5" fill="#fff3c4"/><circle cx="372" cy="130" r="2" fill="#fff3c4"/>
+<path d="M60 300V170Q60 70 200 70t140 100v130z" fill="#b5654a"/>
+<path d="M60 205h280M60 245h280M120 108l14 18M280 108l-14 18M200 70v20M76 150l24 8M324 150l-24 8" stroke="#8f4a36" stroke-width="4"/>
+<path d="M105 250v-66q0-74 95-74t95 74v66z" fill="#3a1d1a"/>
+<path d="M118 250v-60q0-60 82-60t82 60v60z" fill="#e8743b"/><path d="M134 250v-48q0-52 66-52t66 52v48z" fill="#f9b24d"/>
+<path d="M214 156A46 46 0 1 0 243 214A37 37 0 1 1 214 156z" fill="#fff0b8" stroke="#a85a1c" stroke-width="5" stroke-linejoin="round"/>
+<path d="M164 186l13 5M161 206l14-1M172 226l11-9" stroke="#c98a35" stroke-width="4" stroke-linecap="round"/>
+<path d="M92 248h216v14H92z" fill="#d9c3a0"/><path d="M0 284h400v16H0z" fill="#241a38"/>
+<path d="M160 60q-12-14 0-26t0-24M240 60q12-14 0-26t0-24" fill="none" stroke="#cbbfe0" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+</svg>

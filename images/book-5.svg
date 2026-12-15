@@ -1,0 +1,12 @@
+<!-- 하루 한 줄 자바스크립트 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f6d447"/>
+<circle cx="338" cy="58" r="60" fill="#fbe384"/>
+<rect x="70" y="50" width="260" height="172" rx="12" fill="#2b2d38"/><rect x="82" y="62" width="236" height="148" rx="4" fill="#3a3d4c"/>
+<path d="M82 66q0-4 4-4h228q4 0 4 4v16H82z" fill="#4c5063"/><circle cx="95" cy="72" r="4" fill="#ee6a5f"/><circle cx="108" cy="72" r="4" fill="#f5bd4f"/><circle cx="121" cy="72" r="4" fill="#61c554"/>
+<g stroke-width="7" stroke-linecap="round"><path d="M100 104h34" stroke="#5b5f73"/><path d="M146 104h70" stroke="#5b5f73"/><path d="M100 126h58" stroke="#5b5f73"/><path d="M100 178h46M158 178h40" stroke="#5b5f73"/></g>
+<rect x="82" y="138" width="236" height="26" fill="#50546a"/><g stroke-width="8" stroke-linecap="round"><path d="M100 151h28" stroke="#f59ac0"/><path d="M142 151h42" stroke="#8fd3f4"/><path d="M198 151h10" stroke="#fff"/><path d="M222 151h56" stroke="#f6d447"/></g><path d="M292 142v18" stroke="#fff" stroke-width="3"/>
+<path d="M46 222h308l14 20q2 6-6 6H38q-8 0-6-6z" fill="#8c90a3"/><path d="M165 222h70l-5 9h-60z" fill="#6c7084"/>
+<path d="M0 248h400v52H0z" fill="#d9a92b"/>
+<path d="M352 196h-34v34q0 12 12 12h20q12 0 12-12v-34zM362 204h6q12 0 12 12t-12 12h-6" fill="#fff" stroke="#c8553d" stroke-width="4"/><path d="M332 186q-6-9 0-17M348 186q-6-9 0-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

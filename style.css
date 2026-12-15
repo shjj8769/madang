@@ -1,0 +1,537 @@
+:root {
+  --text: #22302a;
+  --muted: #5c6a63;
+  --line: #d5ddd8;
+  --background: #f5f7f5;
+  --surface: #ffffff;
+  --accent: #1f6b4a;
+  --accent-dark: #17523a;
+  --accent-text: #17523a;
+  --tint: #e6efea;
+  --input-line: #7f8d86;
+  --error: #a82a22;
+  --error-tint: #fbeceb;
+  --stage: #e9eeeb;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --text: #e6ece8;
+  --muted: #a3b0a9;
+  --line: #35413b;
+  --background: #141a17;
+  --surface: #1e2622;
+  --accent: #27764f;
+  --accent-dark: #1f6141;
+  --accent-text: #86d6ae;
+  --tint: #243a30;
+  --input-line: #73827a;
+  --error: #ff9d94;
+  --error-tint: #402321;
+  --stage: #2a342f;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.site-header {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.site-header h1,
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.site-header h1 {
+  font-size: 1.5rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 회원 */
+.auth {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.auth-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.field {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.user-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-panel p {
+  margin: 0;
+}
+
+.auth-message {
+  margin: 12px 0 0;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.auth-message:empty {
+  display: none;
+}
+
+.auth-message.error {
+  color: var(--error);
+}
+
+/* 입력과 버튼 공통 */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+/* 검색 */
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.search-row input {
+  flex: 1;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--input-line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button.secondary {
+  border-color: var(--accent-text);
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+button.secondary:hover {
+  background: var(--tint);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #e0a52e;
+  outline-offset: 2px;
+}
+
+/* 테마 전환 버튼 */
+.theme-button {
+  position: relative;
+  flex: none;
+  padding: 10px 12px;
+}
+
+.theme-button svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 바뀔 모드의 아이콘만 보인다: 라이트에서는 달, 다크에서는 해 */
+[data-theme="light"] .icon-sun,
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+.tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--background);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-button:focus-visible .tooltip {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .theme-button:hover .tooltip {
+    opacity: 1;
+  }
+}
+
+/* 목록 */
+h2 {
+  margin: 32px 0 4px;
+  font-size: 1.25rem;
+}
+
+.status {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.book-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.book-author {
+  margin: 4px 0 16px;
+  color: var(--muted);
+}
+
+/* 책 모양 그림: 앞표지, 옆면 종이, 뒤표지를 입체로 배치한다. */
+.book-picture {
+  --book-width: 156px;
+  --book-height: 220px;
+  --book-depth: 30px;
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
+  border-radius: 6px;
+  background: var(--stage);
+  perspective: 900px;
+}
+
+.book-model {
+  position: relative;
+  width: var(--book-width);
+  height: var(--book-height);
+  transform: rotateY(-28deg);
+  transform-style: preserve-3d;
+}
+
+/* 누르면 상세 정보가 열리는 책 그림 */
+.picture-button {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.picture-button:hover {
+  background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .picture-button .book-model {
+    transition: transform 0.2s;
+  }
+
+  .picture-button:hover .book-model {
+    transform: rotateY(-16deg);
+  }
+}
+
+.book-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 2px 4px 4px 2px;
+  background: var(--cover);
+  color: #ffffff;
+  text-align: center;
+  transform: translateZ(calc(var(--book-depth) / 2));
+}
+
+/* 책등 쪽의 접힌 자국 */
+.book-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 3%, rgb(0 0 0 / 0.28) 5%, transparent 10%);
+}
+
+.cover-title {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 8px 10px 8px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.book-front img {
+  display: block;
+  width: 100%;
+}
+
+.cover-author {
+  padding: 8px 10px 8px 16px;
+  font-size: 0.8rem;
+}
+
+/* 옆면 종이 */
+.book-model::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: var(--book-depth);
+  height: calc(100% - 6px);
+  background: repeating-linear-gradient(90deg, #f7f2e6 0 2px, #d8d0bd 2px 3px);
+  transform: translateX(calc(var(--book-width) - var(--book-depth) / 2 - 3px)) rotateY(90deg);
+}
+
+/* 뒤표지 */
+.book-model::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 4px 4px 2px;
+  background: var(--cover);
+  box-shadow: -6px 8px 22px rgb(0 0 0 / 0.45);
+  transform: translateZ(calc(var(--book-depth) / -2));
+}
+
+.book-price {
+  margin: auto 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* 구매 */
+.purchase-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.purchase-form label {
+  margin: 0;
+}
+
+.purchase-form input {
+  width: 72px;
+}
+
+.purchase-form button {
+  flex: 1;
+}
+
+/* 목록을 내려 보는 중에도 결과가 보이도록 화면 위에 붙인다. */
+.purchase-message {
+  position: sticky;
+  top: 8px;
+  z-index: 1;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.purchase-message:empty {
+  display: none;
+}
+
+.purchase-message.error {
+  border-color: var(--error);
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+/* 내 주문 */
+.order-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.order-item h3,
+.order-item p {
+  margin: 0;
+}
+
+.order-item h3 {
+  font-size: 1rem;
+}
+
+.order-date,
+.order-detail {
+  color: var(--muted);
+}
+
+.order-amount {
+  margin-left: auto;
+  text-align: right;
+}
+
+.order-total {
+  font-weight: 700;
+}
+
+/* 도서 상세 창 */
+.book-dialog {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.book-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.detail-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+}
+
+.detail-content > * {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-info h2 {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.detail-info dl {
+  margin: 0 0 24px;
+}
+
+.detail-info dl div {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.detail-info dt {
+  flex: 0 0 72px;
+  color: var(--muted);
+}
+
+.detail-info dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.detail-info button {
+  margin-top: auto;
+}

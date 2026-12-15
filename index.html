@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마당 온라인 서점</title>
+
+  <!-- 화면이 그려지기 전에 테마를 정해 다크 모드에서 흰 화면이 번쩍이지 않게 한다. -->
+  <script>
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch { /* 저장소를 쓸 수 없는 환경 */ }
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- defer 스크립트는 적힌 순서대로 실행된다: SDK → config.js → app.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>마당 온라인 서점</h1>
+  </header>
+
+  <main>
+    <section class="auth" aria-label="회원">
+      <!-- 로그인 상태를 확인한 뒤 app.js가 둘 중 하나를 표시한다. -->
+      <form id="auth-form" class="auth-form" hidden>
+        <div class="field">
+          <label for="email-input">이메일</label>
+          <input id="email-input" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password-input">비밀번호 (6자 이상)</label>
+          <input id="password-input" type="password" autocomplete="current-password" minlength="6" required>
+        </div>
+        <div class="auth-buttons">
+          <button type="submit" value="login">로그인</button>
+          <button type="submit" value="signup" class="secondary">회원가입</button>
+        </div>
+      </form>
+
+      <div id="user-panel" class="user-panel" hidden>
+        <p><strong id="user-email"></strong> 님, 환영합니다.</p>
+        <button id="logout-button" type="button" class="secondary">로그아웃</button>
+      </div>
+
+      <p id="auth-message" class="auth-message" role="status"></p>
+    </section>
+
+    <form id="search-form" class="search-form" role="search">
+      <label for="search-input">도서 제목 검색</label>
+      <div class="search-row">
+        <input id="search-input" type="search" placeholder="제목을 입력하세요" autocomplete="off">
+        <button type="submit">검색</button>
+        <button id="theme-button" type="button" class="secondary theme-button">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>
+          </svg>
+          <span id="theme-tooltip" class="tooltip">다크 모드로 전환</span>
+        </button>
+      </div>
+    </form>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">전체 도서</h2>
+      <p id="status" class="status" role="status"></p>
+      <p id="purchase-message" class="purchase-message" role="status"></p>
+      <ul id="book-list" class="book-list" aria-labelledby="list-title"></ul>
+    </section>
+
+    <!-- 로그인한 경우에만 app.js가 표시한다. -->
+    <section id="orders-section" aria-labelledby="orders-title" hidden>
+      <h2 id="orders-title">내 주문</h2>
+      <p id="orders-status" class="status" role="status"></p>
+      <ul id="order-list" class="order-list" aria-labelledby="orders-title"></ul>
+    </section>
+  </main>
+
+  <!-- 책 그림을 누르면 app.js가 내용을 채워서 연다. -->
+  <dialog id="book-dialog" class="book-dialog" aria-labelledby="detail-title">
+    <div class="detail-content">
+      <div id="detail-picture"></div>
+      <div class="detail-info">
+        <h2 id="detail-title"></h2>
+        <dl>
+          <div><dt>저자</dt><dd id="detail-author"></dd></div>
+          <div><dt>가격</dt><dd id="detail-price"></dd></div>
+          <div><dt>도서 번호</dt><dd id="detail-id"></dd></div>
+        </dl>
+        <button id="detail-close" type="button">닫기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>이 페이지를 사용하려면 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>

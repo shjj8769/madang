@@ -1,0 +1,16 @@
+<!-- 바다로 간 고양이 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#ffe3c2"/>
+<circle cx="310" cy="100" r="42" fill="#ff9d6c"/>
+<path d="M40 62q12-14 24 0 12-14 24 0M110 38q9-10 18 0 9-10 18 0" fill="none" stroke="#7a6a66" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 172h400v128H0z" fill="#4fa6b8"/>
+<path d="M270 186h80M285 200h52M298 214h26" stroke="#ffd0a6" stroke-width="4" stroke-linecap="round"/>
+<path d="M232 208V62" stroke="#6b4226" stroke-width="6"/><path d="M238 66v112h72z" fill="#fff"/><path d="M232 62l-28 11 28 11z" fill="#d9534a"/>
+<path d="M128 190q-38-10-28-46 4-12 13-6-6 30 25 34z" fill="#3d3a45"/>
+<path d="M124 212q-4-62 38-66 42 4 38 66z" fill="#3d3a45"/><path d="M148 212q-2-36 14-38 16 2 14 38z" fill="#f3ece4"/>
+<path d="M126 92l8 34h56l8-34-26 16h-20z" fill="#3d3a45"/><ellipse cx="162" cy="126" rx="36" ry="30" fill="#3d3a45"/>
+<circle cx="149" cy="122" r="7" fill="#ffe08a"/><circle cx="175" cy="122" r="7" fill="#ffe08a"/><ellipse cx="150" cy="122" rx="2.5" ry="5.500"/><ellipse cx="176" cy="122" rx="2.5" ry="5.500"/>
+<path d="M158 134h8l-4 5z" fill="#f09a9a"/><path d="M162 139q-5 7-11 3M162 139q5 7 11 3M134 134l-20-4M134 140l-20 3M190 134l20-4M190 140l20 3" fill="none" stroke="#f3ece4" stroke-width="2" stroke-linecap="round"/>
+<path d="M78 206h226q-14 50-48 50H126q-34 0-48-50z" fill="#b5483a"/><path d="M78 206h226l-5 14H83z" fill="#f3ece4"/>
+<path d="M0 244q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v56H0z" fill="#2f7f95"/><path d="M0 272q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v28H0z" fill="#22667a"/>
+</svg>
